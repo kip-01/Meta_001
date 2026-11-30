@@ -29,7 +29,7 @@ IC = {
 HANDLE_ICON = {'whatsapp': 'wa', 'phone': 'phone', 'email': 'email', 'medium': 'medium', 'github': 'github', 'youtube': 'youtube', 'linkedin': 'linkedin', 'instagram': 'instagram', 'x': 'x', 'facebook': 'facebook', 'tiktok': 'tiktok'}
 
 NAV = [('index.html', 'Dashboard', 'index'), ('work.html', 'Work', 'work'), ('business.html', 'Business', 'business'), ('more.html', 'More', 'more'), ('media.html', 'Media', 'media'), ('medium.html', 'Medium', 'medium'), ('contact.html', 'Contact', 'contact')]
-SCHEME_TILES = [('lagoon', 'Lagoon', ['#FBF6EC', '#0E7C86', '#22D3EE', '#FF6B4A', '#0B1B1E']), ('midnight', 'Midnight', ['#070B0C', '#14B8A6', '#5EEAD4', '#FFB020', '#111A1C']), ('savanna', 'Savanna', ['#F4F5F3', '#0A5C63', '#19A7B5', '#F59E0B', '#12201F']), ('reef', 'Reef', ['#EAF7F7', '#0B8F9A', '#00D1E0', '#FF7A59', '#06353B'])]
+SCHEME_TILES = [('solar', 'Solar', ['#EEFBE3', '#187A4B', '#A6E22E', '#10285E', '#0F3D33']), ('lagoon', 'Lagoon', ['#FBF6EC', '#0E7C86', '#22D3EE', '#FF6B4A', '#0B1B1E']), ('midnight', 'Midnight', ['#070B0C', '#14B8A6', '#5EEAD4', '#FFB020', '#111A1C']), ('savanna', 'Savanna', ['#F4F5F3', '#0A5C63', '#19A7B5', '#F59E0B', '#12201F']), ('reef', 'Reef', ['#EAF7F7', '#0B8F9A', '#00D1E0', '#FF7A59', '#06353B'])]
 
 
 def sw_buttons(extra=''):
@@ -61,11 +61,11 @@ def head(title, desc, page, base=''):
     return '''<!doctype html>
 <html lang="en-KE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%s</title><meta name="description" content="%s">
-<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:image" content="%sassets/img/kiprop-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kiprop Haggai"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="%sassets/img/kiprop-og.jpg"><meta name="theme-color" content="#0E7C86">
-<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%%3E%%3Crect width='32' height='32' rx='9' fill='%%230E7C86'/%%3E%%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%%2322D3EE'%%3EKH%%3C/text%%3E%%3C/svg%%3E">
+<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:image" content="%sassets/img/kiprop-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kiprop Haggai"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="%sassets/img/kiprop-og.jpg"><meta name="theme-color" content="#0F3D33">
+<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%%3E%%3Crect width='32' height='32' rx='9' fill='%%230F3D33'/%%3E%%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%%23A6E22E'%%3EKH%%3C/text%%3E%%3C/svg%%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
-%s<link rel="stylesheet" href="%sassets/css/app.css"><script>try{var s=localStorage.getItem('scheme');if(s&&s!=='lagoon')document.documentElement.setAttribute('data-scheme',s)}catch(e){}</script>
+%s<link rel="stylesheet" href="%sassets/css/app.css"><script>try{var s=localStorage.getItem('scheme2');if(s&&s!=='solar')document.documentElement.setAttribute('data-scheme',s)}catch(e){}</script>
 %s</head><body>
 <a class="skip" href="#main">Skip to content</a><div class="bar-progress" aria-hidden="true"></div>
 ''' % (E(t), E(desc), E(t), E(desc), SITE_URL, SITE_URL, '<base href="/Meta_001/">\n' if page == '404' else '', base, ld)
@@ -291,7 +291,7 @@ def more():
 <section id="beyond"><h2>Beyond work</h2><p>Arsenal on match days, a lot of coding for fun, travel, and a soft spot for Watamu and its beaches. Imagine Dragons on most long drives.</p></section>
 <section id="faq" class="acc"><h2>Questions</h2>%s</section>
 <section id="reach"><h2>Handles</h2><div class="hdl">%s</div></section>
-<section id="colours"><h2>Colour schemes</h2><p style="color:var(--muted)">Teal and black carry the brand. Pick the mood; the whole site changes and remembers your choice on this device.</p><div class="big-sw">%s</div></section>
+<section id="colours"><h2>Colour schemes</h2><p style="color:var(--muted)">Forest green and lime carry the brand, with a touch of solar navy. Pick the mood; the whole site changes and remembers your choice on this device.</p><div class="big-sw">%s</div></section>
 <section id="site"><h2>About this site</h2><p>Plain HTML, CSS and JavaScript with no cookies and no tracking. User flows, the dashboard layout, the colour schemes, hover-card states and the Medium landing page were designed in Figma first. Pages slide into each other using the browser's view-transition support, and fall back to normal navigation elsewhere. The code lives in the Meta_001 repository on GitHub.</p><p><a href="https://www.figma.com/design/pQMq5zq0D9bbvNvQpLfiD8" target="_blank" rel="noopener">Open the Figma design</a> · <a href="https://github.com/kip-01/Meta_001" target="_blank" rel="noopener">Open the repository</a></p></section>
 </div></div>''' % (
         ''.join('<a href="#%s">%s</a>' % t for t in toc), portrait(800, 'me-img', '(max-width:700px) 90vw, 420px'), ex, method,

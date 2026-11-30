@@ -10,14 +10,14 @@
   };
 
   /* ---- colour scheme */
-  var SCHEMES = ['lagoon', 'midnight', 'savanna', 'reef'];
+  var SCHEMES = ['solar', 'lagoon', 'midnight', 'savanna', 'reef'];
   function setScheme(s) {
-    if (SCHEMES.indexOf(s) < 0) s = 'lagoon';
-    if (s === 'lagoon') root.removeAttribute('data-scheme'); else root.setAttribute('data-scheme', s);
-    store.set('scheme', s);
+    if (SCHEMES.indexOf(s) < 0) s = 'solar';
+    if (s === 'solar') root.removeAttribute('data-scheme'); else root.setAttribute('data-scheme', s);
+    store.set('scheme2', s);
     $$('.sw').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.scheme === s ? 'true' : 'false'); });
   }
-  setScheme(store.get('scheme') || 'lagoon');
+  setScheme(store.get('scheme2') || 'solar');
   d.addEventListener('click', function (e) {
     var sw = e.target.closest('.sw'); if (sw) { setScheme(sw.dataset.scheme); return; }
     var pb = e.target.closest('.pal-btn');
